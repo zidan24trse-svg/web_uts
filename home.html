@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% set active_page = "home" %}
+{% block title %}Home · Zidan Portfolio{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <!-- Animated circuit lines canvas -->
+  <canvas id="circuitCanvas"></canvas>
+
+  <!-- Floating orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="hero-content fade-in">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Available for collaboration
+    </div>
+
+    <h1 class="hero-welcome">Welcome to My</h1>
+    <h1 class="hero-title">Portfolio Website</h1>
+
+    <div class="hero-name-wrapper">
+      <span class="hero-name-label">Hello, I'm</span>
+      <span class="hero-name" id="typingName"></span><span class="cursor">|</span>
+    </div>
+
+    <p class="hero-desc">
+      Mahasiswa Teknologi Rekayasa Elektronika yang aktif dalam organisasi dan project teknologi.
+    </p>
+
+    <div class="hero-actions">
+      <a href="/profile" class="btn btn-primary">
+        <i class="fas fa-user-circle"></i> Lihat Profile
+      </a>
+      <a href="https://wa.me/6289635563098" target="_blank" class="btn btn-outline">
+        <i class="fab fa-whatsapp"></i> Hubungi Saya
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num" data-target="4">0</span>
+        <span class="stat-label">Semester</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num" data-target="2">0</span>
+        <span class="stat-label">Kepanitiaan</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num" data-target="2">0</span>
+        <span class="stat-label">Project</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- QUICK INFO CARDS -->
+<section class="quick-section">
+  <div class="container">
+    <div class="section-header fade-in-up">
+      <span class="section-eyebrow">// Tentang Saya</span>
+      <h2 class="section-title">Siapa Saya?</h2>
+    </div>
+
+    <div class="quick-grid">
+      <div class="quick-card fade-in-up" style="--delay:.1s">
+        <div class="qc-icon"><i class="fas fa-bolt"></i></div>
+        <h3>Elektronika</h3>
+        <p>Mahasiswa D4 Teknologi Rekayasa Elektronika di Politeknik Caltex Riau, mendalami sistem tenaga dan rangkaian elektronika.</p>
+      </div>
+      <div class="quick-card fade-in-up" style="--delay:.2s">
+        <div class="qc-icon"><i class="fas fa-users"></i></div>
+        <h3>Aktif Organisasi</h3>
+        <p>Anggota aktif HIMIKA (Himpunan Mahasiswa Elektronika) dan berpengalaman dalam berbagai kepanitiaan kampus.</p>
+      </div>
+      <div class="quick-card fade-in-up" style="--delay:.3s">
+        <div class="qc-icon"><i class="fas fa-microchip"></i></div>
+        <h3>Project Builder</h3>
+        <p>Telah membangun project nyata seperti Giant Piano berbasis Arduino dan Robot Line Follower sebagai aplikasi ilmu teknik.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/circuit.js') }}"></script>
+<script src="{{ url_for('static', filename='js/home.js') }}"></script>
+{% endblock %}
